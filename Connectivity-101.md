@@ -76,4 +76,18 @@ services:
 ```
 
 #### 1.4 Drone.io
+
+```
+wget https://storage.googleapis.com/golang/go1.10.1.linux-armv6l.tar.gz
+sudo tar -C /usr/local -xvf go1.10.1.linux-armv6l.tar.gz
+cat >> ~/.bashrc << 'EOF'
+export GOPATH=$HOME/go
+export PATH=/usr/local/go/bin:$PATH:$GOPATH/bin
+EOF
+source ~/.bashrc
+```
+
+```
+sudo docker build -t homelab/drone-agent -f Dockerfile.server .
+```
 You need to make sure you compile the Drone binary for the correct target architecture and the correct arm version, using the correct `GOARM`, `GOOS` and `GOARCH`. Note that the Drone binary cannot be cross-compiled. This means you must compile the Drone binary directly on the Raspberry Pi.
