@@ -1,0 +1,55 @@
+## Connectivity 101
+### 1. Raspberry
+#### 1.1 Fixed IP
+In order to set a fixed IP we must edit `/etc/dhcpcd.conf` to add the following configuration:
+```bash
+interface eth0 static ip_address=192.168.1.10/24 
+static routers=192.168.1.1 
+static domain_name_servers=192.168.1.1.
+```
+Source file or reboot machine to apply changes.
+
+#### 1.2 SSH key
+Secure Shell (SSH) is a protocol used to provide secure and encrypted communication over a network.
+Using passwords for SSH authentication is insecure. If one of your users sets a weak password, your server can be compromised. To avoid this, you can use ssh key for authentication without a password.
+
+By default, SSH is deactivated in Raspbian. Run `sudo rasps-config`, enable it under Advanced options and reboot the machine. To install the SSH server on your Raspberry, run the following command:
+```
+sudo apt-get install openssh-server
+```
+To install the SSH client on your desktop, run:
+```
+sudo apt-get install openssh-client
+```
+Generate SSH keys on your client machine:
+```
+cd ~/.ssh
+ssh-keygen -t rsa
+```
+Copy the public key file to your server:
+```
+scp -p 22 ~/.ssh/id_rsa.pub pi@:192.168.1.10:~/.ssh
+```
+Update the public key file. ...
+Change the default SSH port. ...
+Use SSH2. ...
+Use a whitelist and a blacklist to limit user access. ...
+Disable root login.
+
+
+#### 1.3 Gitea
+Install Docker using the official script from `get.docker.com`:
+```
+curl -fsSL get.docker.com -o get-docker.sh && sh get-docker.sh
+```
+
+Clone source code to Raspberry:
+```
+sudo apt-get install git -y
+git clone https://github.com/go-gitea/gitea.git
+```
+Modify `Dockerfile` base images to use Raspberry compatible ones: `FROM resin/raspberrypi3-alpine-golang AS build-env` and `FROM resin/raspberrypi3-alpine:3.7`.
+
+#### 1.4 Drone.io
+You need to make sure you compile the Drone binary for the correct target architecture and the correct arm version, using the correct `GOARM`, `GOOS` and `GOARCH`. Note that the Drone binary cannot be cross-compiled. This means you must compile the Drone binary directly on the Raspberry Pi.
+
