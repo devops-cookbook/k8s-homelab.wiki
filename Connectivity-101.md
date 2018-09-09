@@ -50,7 +50,7 @@ git clone https://github.com/go-gitea/gitea.git
 ```
 Modify `Dockerfile` base images to use Raspberry compatible ones: `FROM resin/raspberrypi3-alpine-golang AS build-env` and `FROM resin/raspberrypi3-alpine:3.7`.
 
-To quickly set up Gitea with data persistence, we'll configure a quick `docker-compose` yaml:
+To quickly set up Gitea with data persistence, we'll define a quick `docker-compose.yaml` file to configure the service and map volumes and ports from container to host:
 ```
 version: "2"
 networks:
