@@ -3,9 +3,8 @@ Welcome to the k8s-homelab wiki!
 1. [Kubernetes bare-metal setup](#k8ssetup)
 2. [Secrets management ](#secrets)  
 3. [CI/CD toolset](#cicd)  
-<space><space> 3.1 [Gitea](#gitea) <space><space> 
-
-<space><space> 3.2 [Drone](#drone) <space><space>  
+<space><space> 3.1 [Gitea](#gitea) <br/>
+<space><space> 3.2 [Drone](#drone)  
 
 ### 1. Kubernetes bare-metal setup <a name="k8ssetup"/>
 ### 2. Secrets management <a name="secrets"/>
