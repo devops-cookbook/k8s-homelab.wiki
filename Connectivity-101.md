@@ -48,9 +48,12 @@ Clone source code to Raspberry:
 sudo apt-get install git -y
 git clone https://github.com/go-gitea/gitea.git
 ```
-Modify `Dockerfile` base images to use Raspberry compatible ones: `FROM resin/raspberrypi3-alpine-golang AS build-env` and `FROM resin/raspberrypi3-alpine:3.7`.
+Modify `Dockerfile` base images to use Raspberry arm architecture compatible ones. Some examples are `resin/raspberrypi3-alpine-golang` and `resin/raspberrypi3-alpine:3.7`. You can then build the image:
+```
+docker build --rm -t homelab/gitea
+```
 
-To quickly set up Gitea with data persistence, we'll define a quick `docker-compose.yaml` file to configure the service and map volumes and ports from container to host:
+In order to set up Gitea with data persistence, we'll define a quick `docker-compose.yaml` file to configure the service and map volumes and ports from container to host:
 ```
 version: "2"
 networks:
