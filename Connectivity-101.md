@@ -50,6 +50,27 @@ git clone https://github.com/go-gitea/gitea.git
 ```
 Modify `Dockerfile` base images to use Raspberry compatible ones: `FROM resin/raspberrypi3-alpine-golang AS build-env` and `FROM resin/raspberrypi3-alpine:3.7`.
 
+To quickly set up Gitea with data persistence, we'll configure a quick `docker-compose` yaml:
+```
+version: "2"
+networks:
+  gitea:
+    external: false
+volumes:
+  gitea:
+    driver: local
+services:
+  server:
+    image: homelab/gitea
+    restart: always
+    networks:
+      - gitea
+    volumes:
+      - gitea:/data
+    ports:
+      - "3000:3000"
+      - "2222:22"
+```
+
 #### 1.4 Drone.io
 You need to make sure you compile the Drone binary for the correct target architecture and the correct arm version, using the correct `GOARM`, `GOOS` and `GOARCH`. Note that the Drone binary cannot be cross-compiled. This means you must compile the Drone binary directly on the Raspberry Pi.
-
