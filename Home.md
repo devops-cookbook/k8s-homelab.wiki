@@ -7,6 +7,11 @@ Welcome to the k8s-homelab wiki!
 <space><space> 3.2 [Drone](#drone)  
 
 ### 1. Kubernetes bare-metal setup <a name="k8ssetup"/>
+Different tools exist for K8s cluster bootstrapping:
+- **Kubeadm**: a toolkit for bootstrapping a best-practises Kubernetes cluster on existing infrastructure. Extensible and modular, it attempts to cover all the gaps an organisation does not want/cannot handle while allowing freedom to configure the rest.
+- **Kops**: based on the Kubernetes API, the scope for `kops` is to automate full cluster operations: installation, reconfiguration and upgrades plus eventual cluster deletion. 
+- **Kubespray**: 
+
 ### 2. Secrets management <a name="secrets"/>
 ### 3. CI/CD toolset <a name="cicd"/>
 #### 3.1 Gitea <a name="gitea"/>
