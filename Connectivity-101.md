@@ -1,4 +1,10 @@
 ## Connectivity 101
+### 0. Components
+- 1x Raspberry Pi Zero W (Ansible system)
+- 2x Raspberry Pi 3 B+
+- 1x Intel NUC7PJYH Pentium Silver
+- 1x Intel NUC7i3BNH Core i3
+
 ### 1. Raspberry
 #### 1.1 Fixed IP
 In order to set a fixed IP we must edit `/etc/dhcpcd.conf` to add the following configuration:
@@ -7,7 +13,7 @@ interface eth0 static ip_address=192.168.1.10/24
 static routers=192.168.1.1 
 static domain_name_servers=192.168.1.1.
 ```
-Source file or reboot machine to apply changes.
+Just use `interface wlan0` if your Raspi doesn't have an ethernet connection. Source file or reboot machine to apply changes.
 
 #### 1.2 SSH key
 Secure Shell (SSH) is a protocol used to provide secure and encrypted communication over a network.
@@ -35,7 +41,6 @@ Change the default SSH port. ...
 Use SSH2. ...
 Use a whitelist and a blacklist to limit user access. ...
 Disable root login.
-
 
 #### 1.3 Gitea
 Install Docker using the official script from `get.docker.com`:
