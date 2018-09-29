@@ -5,7 +5,7 @@
 - 1x Intel NUC7PJYH Pentium Silver
 - 1x Intel NUC7i3BNH Core i3
 
-### 1. Raspberry
+### 1. Raspberry basic setup
 #### 1.1 Fixed IP
 In order to set a fixed IP we must edit `/etc/dhcpcd.conf` to add the following configuration:
 ```bash
@@ -96,3 +96,18 @@ source ~/.bashrc
 sudo docker build -t homelab/drone-agent -f Dockerfile.server .
 ```
 You need to make sure you compile the Drone binary for the correct target architecture and the correct arm version, using the correct `GOARM`, `GOOS` and `GOARCH`. Note that the Drone binary cannot be cross-compiled. This means you must compile the Drone binary directly on the Raspberry Pi.
+
+#### 1.5 Kubespray
+Clone **rak8s** source code from [here](https://github.com/rak8s/rak8s). Note Ubuntu 16.04 misses some packages required by Ansible, so we must install them beforehand:
+```sudo apt-get install python-minimal aptitude -y```
+
+Test connectivity to all hosts:
+```
+ansible -m ping all -vvvv -c paramiko --ask-sudo-pass
+```
+Run playbook:
+```
+ansible-playbook cluster.yml --ask-sudo-pass
+```
+
+
