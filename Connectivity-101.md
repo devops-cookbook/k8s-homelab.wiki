@@ -111,3 +111,5 @@ ansible-playbook cluster.yml --ask-sudo-pass
 ```
 
 Our setup is hybrid, as Raspberries and NUCs have arm and amd64 architectures respectively. We must differentiate the commands run by adding an Ansible variable `architecture_type`.
+
+
