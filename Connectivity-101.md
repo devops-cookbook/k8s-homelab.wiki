@@ -101,6 +101,11 @@ You need to make sure you compile the Drone binary for the correct target archit
 Clone **rak8s** source code from [here](https://github.com/rak8s/rak8s). Note Ubuntu 16.04 misses some packages required by Ansible, so we must install them beforehand:
 ```sudo apt-get install python-minimal aptitude dphys-swapfile -y```
 
+To avoid unwanted upgrades of Docker and Kubernetes related packages and control their current versions via Ansible YAMLs, you can set them on hold:
+```
+sudo apt-mark hold docker-ce kubeadm kubectl kubelet
+```
+
 Test connectivity to all hosts:
 ```
 ansible -m ping all -vvvv -c paramiko --ask-sudo-pass
@@ -111,5 +116,4 @@ ansible-playbook cluster.yml --ask-sudo-pass
 ```
 
 Our setup is hybrid, as Raspberries and NUCs have arm and amd64 architectures respectively. We must differentiate the commands run by adding an Ansible variable `architecture_type`.
-
 
