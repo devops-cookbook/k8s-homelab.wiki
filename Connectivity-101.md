@@ -1,7 +1,8 @@
 ## Connectivity 101
 ### 0. Components
 - 1x Raspberry Pi Zero W (Ansible system)
-- 2x Raspberry Pi 3 B+
+- 1x Raspberry Pi 1B
+- 2x Raspberry Pi 3B+
 - 1x Intel NUC7PJYH Pentium Silver
 - 1x Intel NUC7i3BNH Core i3
 
@@ -9,7 +10,8 @@
 #### 1.1 Fixed IP
 In order to set a fixed IP we must edit `/etc/dhcpcd.conf` to add the following configuration:
 ```bash
-interface eth0 static ip_address=192.168.1.10/24 
+interface eth0
+static ip_address=192.168.1.10/24 
 static routers=192.168.1.1 
 static domain_name_servers=192.168.1.1.
 ```
@@ -116,4 +118,3 @@ ansible-playbook cluster.yml --ask-sudo-pass
 ```
 
 Our setup is hybrid, as Raspberries and NUCs have arm and amd64 architectures respectively. We must differentiate the commands run by adding an Ansible variable `architecture_type`.
-
