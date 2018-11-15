@@ -13,7 +13,7 @@ In order to set a fixed IP we must edit `/etc/dhcpcd.conf` to add the following 
 interface eth0
 static ip_address=192.168.1.10/24 
 static routers=192.168.1.1 
-static domain_name_servers=192.168.1.1.
+static domain_name_servers=192.168.1.1
 ```
 Just use `interface wlan0` if your Raspi doesn't have an ethernet connection. Source file or reboot machine to apply changes.
 
