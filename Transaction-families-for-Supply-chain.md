@@ -27,6 +27,71 @@ The journal object being passed into this function is a type derived from `journ
 #### Message class
 The implementation of a `$tx_msg` could look like this:
 
+```python
+from journal.messages import transaction_message
+
+class $MyTransactionMessage(transaction_message.TransactionMessage):
+    MessageType = "/My/Transaction"
+
+    def __init__(self, minfo=None):
+        if minfo is None:
+            minfo = {}
+
+        super($MyTransactionMessage, self).__init__(minfo) 
+        tinfo = minfo.get('Transaction', {})
+        self.Transaction = $MyTransaction(tinfo)
+```
+
+Where the `minfo` argument is used for deserialisation.
+
+### Transaction class
+The transaction class is the heart of a transaction family. It must define:
+
+- A `TransactionTypeName` class attribute
+- A `TransactionStoreType` class attribute
+- A `MessageType` class attribute
+- An `__init__()` method which implements deserialisation
+- A `__str__()` method
+- A `check_valid()` method which throws an exception if the transaction is not valid
+- An `apply()` method which updates the store
+- A `dump()` method which implements serialisation
+
+The skeleton implementation is:
+
+```python
+class $MyTransaction(transaction.Transaction):
+    TransactionTypeName = '/$MyTransaction'
+    TransactionStoreType = global_store_manager.KeyValueStore
+    MessageType = $MyTransactionMessage
+
+    def __init__(self, minfo=None):
+        if minfo is None:
+            minfo = {}
+
+        super($MyTransaction, self).__init__(minfo)
+
+        LOGGER.debug("minfo: %s", repr(minfo))
+        LOGGER.error("$MyTransaction __init__ not implemented")
+
+    def __str__(self):
+        LOGGER.error("$MyTransaction __str__ not implemented")
+        return "$MyTransaction"
+
+    def check_valid(self, store):
+        super($MyTransaction, self).check_valid(store)
+        LOGGER.debug('checking %s', str(self))
+        raise InvalidTransactionError('$MyTransaction.check_valid is not implemented')
+
+    def apply(self, store):
+        LOGGER.debug('apply %s', str(self))
+        LOGGER.error('$MyTransaction.apply is not implemented')
+
+    def dump(self):
+        result = super($MyTransaction, self).dump()
+        LOGGER.error('$MyTransaction.dump is not implemented')
+        return result
+```
+
 # Tutorial
 To enable a new transaction family, the `txnvalidator.js` configuration must include it in the “TransactionFamilies” list:
 ```
