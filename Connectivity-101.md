@@ -21,7 +21,7 @@ Just use `interface wlan0` if your Raspi doesn't have an ethernet connection. So
 Secure Shell (SSH) is a protocol used to provide secure and encrypted communication over a network.
 Using passwords for SSH authentication is insecure. If one of your users sets a weak password, your server can be compromised. To avoid this, you can use ssh key for authentication without a password.
 
-By default, SSH is deactivated in Raspbian. Run `sudo rasps-config`, enable it under Advanced options and reboot the machine. To install the SSH server on your Raspberry, run the following command:
+By default, SSH is deactivated in Raspbian. Run `sudo raspi-config`, enable it under Advanced options and reboot the machine. To install the SSH server on your Raspberry, run the following command:
 ```
 sudo apt-get install openssh-server
 ```
