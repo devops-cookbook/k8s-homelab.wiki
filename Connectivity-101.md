@@ -5,6 +5,7 @@
 - 2x Raspberry Pi 3B+
 - 1x Intel NUC7PJYH Pentium Silver
 - 1x Intel NUC7i3BNH Core i3
+- 1x NVIDIA Jetson Nano Developer Kit
 
 ### 1. Raspberry basic setup
 #### 1.1 Fixed IP
@@ -38,11 +39,7 @@ Copy the public key file to your server:
 ```
 scp -p 22 ~/.ssh/id_rsa.pub pi@:192.168.1.10:~/.ssh
 ```
-Update the public key file. ...
-Change the default SSH port. ...
-Use SSH2. ...
-Use a whitelist and a blacklist to limit user access. ...
-Disable root login.
+Afterwards, update the public key file and change the default SSH port.
 
 #### 1.3 Gitea
 Install Docker using the official script from `get.docker.com`:
